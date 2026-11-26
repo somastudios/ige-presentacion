@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.dev/
+sandbox/
+*.log
+.DS_Store

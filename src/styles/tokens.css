@@ -1,0 +1,196 @@
+/* Tipografías locales (SIL Open Font License 1.1, ver public/licencias). Subconjunto latino. */
+@font-face {
+  font-family: 'DM Sans';
+  src: url('../assets/fonts/dm-sans-var.woff') format('woff');
+  font-weight: 100 1000;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url('../assets/fonts/inter-regular.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url('../assets/fonts/inter-medium.woff') format('woff');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url('../assets/fonts/inter-semibold.woff') format('woff');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Paleta del brief */
+  --c-carbon: #101512;
+  --c-emerald: #146346;
+  --c-deep: #0b3528;
+  --c-paper: #f4f5ef;
+  --c-silver: #b7c0ba;
+  --c-lime: #cbea88;
+  /* Funcionales: pérdida (claro / oscuro) */
+  --c-loss-on-light: #b5462c;
+  --c-loss-on-dark: #f08a6c;
+
+  --font-display: 'DM Sans', 'Bahnschrift', 'Avenir Next', 'Segoe UI Variable Display', 'Segoe UI', system-ui, sans-serif;
+  --font-text: 'Inter', 'Segoe UI Variable Text', 'Segoe UI', -apple-system, 'Helvetica Neue', Arial, system-ui, sans-serif;
+
+  /* Radios (ui-soma): campo, tarjeta, ficha y píldora. */
+  --r-field: 16px;
+  --r-card: 22px;
+  --r-tile: 26px;
+  --r-pill: 999px;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-press: 140ms;
+  --dur-ui: 200ms;
+
+  --pad-x: clamp(1.25rem, 5vw, 5rem);
+  --header-h: 64px;
+  --bar-h: 64px;
+  --btn-h: 56px;
+
+  /* Escala tipográfica (exploración) */
+  --fs-display: clamp(2.75rem, 1.5rem + 5.2vw, 6rem);
+  --fs-h2: clamp(2.25rem, 1.3rem + 3.7vw, 4.5rem);
+  --fs-h3: clamp(1.5rem, 1.1rem + 1.4vw, 2.5rem);
+  --fs-lead: clamp(1.25rem, 1rem + 0.95vw, 1.875rem);
+  --fs-body: clamp(1.0625rem, 0.92rem + 0.55vw, 1.5rem);
+  --fs-small: clamp(0.9375rem, 0.86rem + 0.25vw, 1.125rem);
+  --fs-label: clamp(0.75rem, 0.7rem + 0.2vw, 0.9375rem);
+  --fs-btn: clamp(1rem, 0.92rem + 0.3vw, 1.1875rem);
+
+  --gap: clamp(1.25rem, 3vw, 3.5rem);
+}
+
+/* Proyección: titulares de ~56–96 px y texto de ~24–32 px según el tamaño de pantalla. */
+:root[data-mode='present'] {
+  --fs-display: clamp(3.25rem, min(1rem + 5.4vw, 12.5vh), 6rem);
+  --fs-h2: clamp(2.75rem, min(1rem + 3.4vw, 7.6vh), 5.5rem);
+  --fs-h3: clamp(1.625rem, min(1rem + 1.4vw, 4.3vh), 2.75rem);
+  --fs-lead: clamp(1.375rem, min(0.75rem + 1.3vw, 3.7vh), 2.25rem);
+  --fs-body: clamp(1.375rem, min(0.65rem + 1.15vw, 3.25vh), 2rem);
+  --fs-small: clamp(1.0625rem, min(0.6rem + 0.75vw, 2.4vh), 1.375rem);
+  --fs-label: clamp(0.875rem, min(0.6rem + 0.4vw, 1.8vh), 1.125rem);
+  --fs-btn: clamp(1.125rem, min(0.8rem + 0.45vw, 2.6vh), 1.375rem);
+  --btn-h: clamp(52px, 7.4vh, 64px);
+}
+
+/* Tonos de escena. Variables de volumen adaptadas de ui-soma a esta paleta. */
+[data-tone] {
+  background-color: var(--bg);
+  color: var(--ink);
+}
+
+[data-tone='dark'] {
+  --bg: var(--c-carbon);
+  --ink: var(--c-paper);
+  --ink-2: var(--c-silver);
+  --ink-3: #8e9992;
+  --accent: var(--c-lime);
+  --accent-ink: var(--c-carbon);
+  --rule: rgb(244 245 239 / 0.14);
+  --rule-strong: rgb(244 245 239 / 0.34);
+  --focus: var(--c-lime);
+  --s-alto: #2b352f;
+  --s-bajo: #1a221d;
+  --s-hundido: #090d0b;
+  --s-borde: rgb(255 255 255 / 0.1);
+  --s-filo: rgb(255 255 255 / 0.12);
+  --s-sombra: 0 0 0;
+  --pri-c: #e2f5b2;
+  --pri: #cbea88;
+  --pri-o: #b4d76b;
+  --pri-s: #7e9b47;
+  --pri-ink: #101512;
+  --gain: var(--c-lime);
+  --loss: var(--c-loss-on-dark);
+  --panel: #18201b;
+}
+
+[data-tone='deep'] {
+  --bg: var(--c-deep);
+  --ink: var(--c-paper);
+  --ink-2: #c4d0c8;
+  --ink-3: #93a89c;
+  --accent: var(--c-lime);
+  --accent-ink: var(--c-carbon);
+  --rule: rgb(244 245 239 / 0.15);
+  --rule-strong: rgb(244 245 239 / 0.36);
+  --focus: var(--c-lime);
+  --s-alto: #1d4c3c;
+  --s-bajo: #123e2f;
+  --s-hundido: #05211a;
+  --s-borde: rgb(255 255 255 / 0.12);
+  --s-filo: rgb(255 255 255 / 0.14);
+  --s-sombra: 1 14 10;
+  --pri-c: #e2f5b2;
+  --pri: #cbea88;
+  --pri-o: #b4d76b;
+  --pri-s: #6f8a3c;
+  --pri-ink: #101512;
+  --gain: var(--c-lime);
+  --loss: var(--c-loss-on-dark);
+  --panel: #0f4131;
+}
+
+[data-tone='emerald'] {
+  --bg: var(--c-emerald);
+  --ink: var(--c-paper);
+  --ink-2: #dce8e0;
+  --ink-3: #b2cabd;
+  --accent: var(--c-lime);
+  --accent-ink: var(--c-carbon);
+  --rule: rgb(244 245 239 / 0.2);
+  --rule-strong: rgb(244 245 239 / 0.42);
+  --focus: var(--c-lime);
+  --s-alto: #23805c;
+  --s-bajo: #196c4d;
+  --s-hundido: #0b4631;
+  --s-borde: rgb(255 255 255 / 0.16);
+  --s-filo: rgb(255 255 255 / 0.2);
+  --s-sombra: 3 30 21;
+  --pri-c: #e2f5b2;
+  --pri: #cbea88;
+  --pri-o: #b4d76b;
+  --pri-s: #5f7c2f;
+  --pri-ink: #101512;
+  --gain: var(--c-lime);
+  --loss: var(--c-loss-on-dark);
+  --panel: #18704f;
+}
+
+[data-tone='light'] {
+  --bg: var(--c-paper);
+  --ink: var(--c-carbon);
+  --ink-2: #4c534e;
+  --ink-3: #646b66;
+  --accent: var(--c-emerald);
+  --accent-ink: var(--c-paper);
+  --rule: rgb(16 21 18 / 0.14);
+  --rule-strong: rgb(16 21 18 / 0.32);
+  --focus: var(--c-emerald);
+  --s-alto: #fdfdf9;
+  --s-bajo: #ecede5;
+  --s-hundido: #e2e5da;
+  --s-borde: rgb(255 255 255 / 0.92);
+  --s-filo: #ffffff;
+  --s-sombra: 11 53 40;
+  --pri-c: #1f7a57;
+  --pri: #146346;
+  --pri-o: #0f5239;
+  --pri-s: #0b3528;
+  --pri-ink: var(--c-paper);
+  --gain: var(--c-emerald);
+  --loss: var(--c-loss-on-light);
+  --panel: #eaece3;
+}
